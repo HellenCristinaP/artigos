@@ -3,7 +3,7 @@
 1º Clone o projeto
 
 ```
-git clone https://github.com/HellenCristinaP/lista_turistica
+git clone https://github.com/HellenCristinaP/artigos
 ```
 
 2º Instale as depêndencias e rode o projeto
