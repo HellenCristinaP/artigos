@@ -1,14 +1,33 @@
 import type { Artigo } from "../../../types/interface";
 import Image from "next/image";
 import slugify from "slugify";
+import { Metadata } from "next";
+
+async function fetchArtigo(slug: string): Promise<Artigo | null> {
+    try {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}${process.env.NEXT_PUBLIC_API_KEY}`);
+        
+        const data = await res.json();
+        return data.news.find((item: Artigo) => slugify(item.title) === slug) || null;
+    } catch (error) {
+        console.error("Error fetching artigo:", error);
+        return null;
+    }
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+    const { slug } = await params;
+    const artigo = await fetchArtigo(slug);
+
+    return {
+        title: artigo?.title || "Artigo",
+        description: artigo?.description || "Detalhes do artigo",
+    };
+};
 
 export default async function ArtigoPage({ params }: { params: Promise<{ slug: string }> }) {
     const paramsData = await params;
-    const res = await fetch(`
-        ${process.env.NEXT_PUBLIC_API_URL}${process.env.NEXT_PUBLIC_API_KEY}`)
-        .then(response => response.json());
-
-    const artigo = res.news.find((item: Artigo) => slugify(item.title) === paramsData.slug);
+    const artigo = await fetchArtigo(paramsData.slug);
 
     return (
         <main>

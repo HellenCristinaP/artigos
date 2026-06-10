@@ -6,19 +6,18 @@ import slugify from "slugify";
 export default async function Artigos() {
     const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}${process.env.NEXT_PUBLIC_API_KEY}`)
         .then(response => response.json());
-    console.log(res);
 
     return (
         <main>
-            {res.news.map((news: Artigo) => (
+            {res.news.map((artigo: Artigo) => (
                 <Card
-                    key={news.id}
-                    title={news.title}
-                    author={news.author || "Unknown"}
-                    description={news.description}
-                    image={news.image || null}
-                    published={news.published} content={news.content}
-                    id={slugify(news.title)}
+                    key={artigo.id}
+                    title={artigo.title}
+                    author={artigo.author || "Unknown"}
+                    description={artigo.description}
+                    image={artigo.image || null}
+                    published={artigo.published} content={artigo.content}
+                    id={slugify(artigo.title)}
                 />
             ))}
         </main>
